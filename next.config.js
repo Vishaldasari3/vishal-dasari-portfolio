@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const articles = [
+{"slug":"ikigai-finding-purpose-in-life","category":"books","file":"/html/blogs/blog-ikigai-finding-purpose-in-life.html"},
 {
   "slug": "databricks-data-engineer-associate-study-plan",
   "category": "tech",
@@ -80,6 +81,8 @@ module.exports = {
         }
       }
     }
+    for (const hostname of blogHosts) rules.push({source:'/personal/ikigai-finding-purpose-in-life', destination:'/books/ikigai-finding-purpose-in-life', permanent:true, has:host(hostname)});
+    rules.push({source:'/blog/personal/ikigai-finding-purpose-in-life',destination:'/blog/books/ikigai-finding-purpose-in-life',permanent:true});
     // Unassigned preview domains keep their own blog routes.
     return rules.concat(articles.map(article => ({ source: '/blog/' + article.slug, destination: '/blog' + articlePath(article), permanent: true })));
   },

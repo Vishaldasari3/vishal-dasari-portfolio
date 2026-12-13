@@ -14,6 +14,8 @@
       if (link.hasAttribute('data-blog-link') || href === '/blog') {
         link.href = isBlogHost ? '/' : site.blogOrigin ? site.blogOrigin + '/' : '/blog';
         if (isBlogHost && link.hasAttribute('data-blog-link')) link.removeAttribute('target');
+      } else if (href.startsWith('/blog#')) {
+        link.href = (isBlogHost ? '/' : site.blogOrigin ? site.blogOrigin + '/' : '/blog') + href.slice(5);
       } else if (isBlogHost && href.startsWith('/blog/')) {
         link.href = href.slice(5);
       } else if (isBlogHost && ['/', '/about', '/experience', '/certifications', '/tech-stack', '/contact'].includes(href)) {
@@ -91,12 +93,12 @@
     let category = '';
     const inCategory = p => p.category === category;
     function routeJournal() {
-      category = ['tech', 'personal'].includes(location.hash.slice(1)) ? location.hash.slice(1) : '';
+      category = ['tech', 'personal', 'books'].includes(location.hash.slice(1)) ? location.hash.slice(1) : '';
       entrance.hidden = !!category;
       list.hidden = !category;
       tag = 'All'; input.value = '';
-      document.getElementById('journal-category').textContent = category === 'tech' ? '01 / Tech notes' : '02 / Personal life';
-      document.getElementById('journal-list-title').textContent = category === 'tech' ? 'Inside the build.' : 'Beyond the screen.';
+      document.getElementById('journal-category').textContent = category === 'tech' ? '01 / Tech notes' : category === 'books' ? '03 / Book summaries' : '02 / Personal life';
+      document.getElementById('journal-list-title').textContent = category === 'tech' ? 'Inside the build.' : category === 'books' ? 'Between the pages.' : 'Beyond the screen.';
       render();
       if (category) document.getElementById('journal-list-title').focus({preventScroll:true});
     }
@@ -108,7 +110,7 @@
       const filtered = posts.filter(p => inCategory(p) && (tag === 'All' || p.tag === tag) && (!query || (p.title + ' ' + p.excerpt + ' ' + p.tag).toLowerCase().includes(query)));
       const featured = tag === 'All' && !query && filtered.length > 1;
       grid.innerHTML = filtered.map((p, i) => `<article class="journal-card ${featured && i === 0 ? 'featured' : ''}"><a href="${esc(articleUrl(p))}" aria-label="Read ${esc(p.title)}"><img src="${esc(p.coverImg)}" alt="" width="800" height="500" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async"></a><div class="journal-card-body"><div class="journal-meta"><span class="journal-tag">${esc(p.tag)}</span><span>${esc(p.date)} · ${esc(p.readTime)}</span></div><h2><a href="${esc(articleUrl(p))}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><a class="text-link" href="${esc(articleUrl(p))}">Read the note <span aria-hidden="true">↗</span><span class="sr-only">: ${esc(p.title)}</span></a></div></article>`).join('');
-      status.textContent = `${filtered.length} ${filtered.length === 1 ? 'note' : 'notes'}${tag === 'All' ? (category === 'tech' ? ' about technology' : ' about life') : ' in ' + tag}${query ? ' matching “' + input.value.trim() + '”' : ''}`;
+      status.textContent = `${filtered.length} ${filtered.length === 1 ? 'note' : 'notes'}${tag === 'All' ? (category === 'tech' ? ' about technology' : category === 'books' ? ' about books' : ' about life') : ' in ' + tag}${query ? ' matching “' + input.value.trim() + '”' : ''}`;
       if (!loaded) status.textContent = loadFailed ? 'The journal is temporarily unavailable. Please refresh to try again.' : 'Loading the journal…';
       document.getElementById('journal-empty').hidden = !loaded || filtered.length !== 0;
     }

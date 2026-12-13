@@ -19,3 +19,8 @@ export const redis = new Redis({
   url: findEnv('UPSTASH_REDIS_REST_URL') || findEnv('KV_REST_API_URL'),
   token: findEnv('UPSTASH_REDIS_REST_TOKEN') || findEnv('KV_REST_API_TOKEN'),
 });
+
+export const redisConfigured = Boolean(
+  (findEnv("UPSTASH_REDIS_REST_URL") || findEnv("KV_REST_API_URL")) &&
+  (findEnv("UPSTASH_REDIS_REST_TOKEN") || findEnv("KV_REST_API_TOKEN"))
+);

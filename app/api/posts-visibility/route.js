@@ -1,8 +1,15 @@
-import { redis } from '../_lib/env.js';
+import { redis, redisConfigured } from '../_lib/env.js';
 
 const SET_KEY = 'hidden_posts';
 
 export async function GET() {
+  // Local previews without Redis should not wait through SDK retries.
+  if (!redisConfigured) {
+    if (process.env.NODE_ENV === "development" && !process.env.VERCEL) {
+      return Response.json({ hidden: [] }, { headers: { "Cache-Control": "no-store" } });
+    }
+    return Response.json({ error: "visibility unavailable" }, { status: 503 });
+  }
   try {
     const hidden = await redis.smembers(SET_KEY);
     return Response.json({ hidden: hidden || [] });

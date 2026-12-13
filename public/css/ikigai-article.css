@@ -1,0 +1,46 @@
+/* Article-local editorial treatment, keeping the site's navigation and typefaces. */
+body[data-slug="ikigai-finding-purpose-in-life"] .page-main{max-width:1440px}
+body[data-slug="ikigai-finding-purpose-in-life"] .article-hero{max-width:1100px;padding-bottom:28px}
+body[data-slug="ikigai-finding-purpose-in-life"] .article-hero h1{font-size:clamp(32px,4.3vw,58px);line-height:1.13;max-width:1050px;text-wrap:balance}
+body[data-slug="ikigai-finding-purpose-in-life"] #bp-subtitle{max-width:850px;line-height:1.65}
+body[data-slug="ikigai-finding-purpose-in-life"] .article-layout{grid-template-columns:minmax(0,1fr) 240px;gap:48px}
+body[data-slug="ikigai-finding-purpose-in-life"] .article-cover{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin-bottom:30px}
+body[data-slug="ikigai-finding-purpose-in-life"] .article-body{display:block;max-width:850px;margin:auto}
+body[data-slug="ikigai-finding-purpose-in-life"] .article-body p{font-size:18px;line-height:1.85;color:#3e4b50;margin:0 0 20px}
+body[data-slug="ikigai-finding-purpose-in-life"] .article-body .ikigai-lead{font-size:20px;color:#263e42}
+body[data-slug="ikigai-finding-purpose-in-life"] .article-body h2{font-size:clamp(24px,2.6vw,32px);line-height:1.3;letter-spacing:-.025em;margin:40px 0 18px;scroll-margin-top:110px;color:#263e42}
+.ikigai-figure{margin:28px 0 32px}.ikigai-figure img{display:block;width:100%;height:auto;border-radius:16px}.ikigai-figure figcaption{font-size:14px;line-height:1.6;color:#5e6a63;margin:10px 6px 0}
+.ikigai-diagram{max-width:600px;margin:30px auto}.ikigai-diagram img{background:#faf7ef}
+.ikigai-sources{border-top:1px solid #dce2d9;margin-top:32px;padding-top:8px}
+body[data-slug="ikigai-finding-purpose-in-life"] .ikigai-sources p{font-size:15px;line-height:1.75}
+body[data-slug="ikigai-finding-purpose-in-life"] .ikigai-closing{padding:22px 24px;background:#eef2e9;border-left:3px solid #75967f;border-radius:0 14px 14px 0;color:#263e42;font-weight:500}
+@media(max-width:1000px){body[data-slug="ikigai-finding-purpose-in-life"] .article-layout{grid-template-columns:minmax(0,1fr)}body[data-slug="ikigai-finding-purpose-in-life"] #bp-sidebar{display:none}}
+@media(max-width:600px){body[data-slug="ikigai-finding-purpose-in-life"] .article-body p{font-size:17px;line-height:1.8}body[data-slug="ikigai-finding-purpose-in-life"] .article-body .ikigai-lead{font-size:18px}.ikigai-figure{margin:24px 0}.ikigai-figure figcaption{font-size:13px}}
+.ikigai-diagram{max-width:800px}.ikigai-diagram-key{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin:18px 4px 0;font-size:14px;line-height:1.5}.ikigai-diagram-key dt{font-weight:700;color:#263e42}.ikigai-diagram-key dd{margin:3px 0 0;color:#52625e}@media(max-width:480px){.ikigai-diagram-key{grid-template-columns:1fr}}
+/* A quiet Japanese-inspired journal, scoped to this article only. */
+.ikigai-editorial .article-hero{position:relative;margin:28px auto 32px;padding:35px 24px 24px;border-top:1px solid #d7ddd4}
+.ikigai-editorial .article-hero::before{content:"";position:absolute;top:-6px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:#db8187;box-shadow:0 0 0 7px #faf8f5}
+.ikigai-editorial #bp-tag{color:#336c71;letter-spacing:.12em;font-size:12px}
+.ikigai-bookline{font-size:13px;letter-spacing:.04em;color:#526f6d;margin:20px 0 0}
+.ikigai-hero-art{margin:0 0 44px;position:relative}
+.ikigai-editorial .ikigai-hero-art .article-cover{display:block;width:100%;max-height:620px;object-fit:cover;object-position:center;margin:0;border-radius:24px}
+.ikigai-hero-art figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 4px;border-bottom:1px solid #dbe2df;color:#536d6e;font-size:14px}
+.ikigai-hero-art figcaption span{color:#357079;letter-spacing:.25em;font-size:20px}
+.ikigai-editorial .ikigai-lead::first-letter{float:left;font-size:68px;line-height:.92;padding:8px 10px 0 0;font-family:Georgia,serif;color:#356f75}
+.ikigai-editorial .article-body h2[data-chapter]::before{content:attr(data-chapter);display:block;font-size:12px;font-weight:600;letter-spacing:.12em;color:#a35f65;margin-bottom:9px}
+.ikigai-editorial .ikigai-practice{position:relative;margin:28px 0;padding:24px 26px;background:linear-gradient(125deg,#eef4f0,#f7eee8);border:1px solid #d8e3dd;border-radius:4px 20px 20px 20px;box-shadow:0 8px 24px #21474b06}
+.ikigai-practice-label{display:block;color:#376b6d;font-size:12px;letter-spacing:.07em;font-weight:700;margin-bottom:12px}
+body[data-slug="ikigai-finding-purpose-in-life"] .ikigai-practice p{font-size:17px;line-height:1.75;margin:0}
+.ikigai-editorial #bp-author-card,.ikigai-editorial #bp-toc{background:#eef2ed;border:1px solid #dfe6dd}
+.ikigai-editorial .ikigai-sources{background:#f2f1eb;padding:20px 24px;border-radius:16px;border:1px solid #e2e1d7}
+body[data-slug="ikigai-finding-purpose-in-life"] .ikigai-sources h2{font-size:21px;margin:0 0 14px}
+@media(max-width:600px){.ikigai-editorial .article-hero{padding:25px 0 12px;margin:20px 0}.ikigai-hero-art{margin-bottom:28px}.ikigai-hero-art figcaption{font-size:12px}.ikigai-hero-art figcaption span{font-size:17px}.ikigai-editorial .ikigai-practice{padding:20px}.ikigai-editorial .ikigai-sources{padding:20px}.ikigai-editorial .ikigai-lead::first-letter{font-size:55px}}
+/* Keep chapter markers attached to their headings, with breathing room above. */
+body.ikigai-editorial .article-layout{max-width:none;width:100%;gap:32px}
+body.ikigai-editorial .article-body{max-width:none;margin:0}
+body.ikigai-editorial .article-body>p{max-width:78ch}
+body.ikigai-editorial .article-body h2{margin:38px 0 18px!important;line-height:1.35!important;scroll-margin-top:110px!important}
+body.ikigai-editorial .article-body h2[data-chapter]::before{display:inline-block;margin:0 12px 0 0;vertical-align:middle;padding:6px 8px;background:#f3e6e4;border-radius:6px;font-size:12px;letter-spacing:.08em}
+body.ikigai-editorial .article-body .ikigai-practice{position:static;display:block;clear:both}
+body.ikigai-editorial .page-main{padding-left:clamp(20px,3vw,44px);padding-right:clamp(20px,3vw,44px)}
+body.ikigai-editorial .ikigai-sources h2{margin:0 0 14px!important}

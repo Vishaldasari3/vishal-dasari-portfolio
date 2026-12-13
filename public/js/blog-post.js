@@ -316,13 +316,13 @@
   }
 
   function renderPost(p) {
-    document.title = p.title + ' — Vishal Dasari';
+    document.title = p.seoTitle || p.title + ' — Vishal Dasari';
 
-    document.getElementById('bp-tag').textContent = p.tag;
+    if (!p.staticContent) document.getElementById('bp-tag').textContent = p.tag;
     document.getElementById('bp-title').textContent = p.title;
     const subEl = document.getElementById('bp-subtitle');
     if (subEl) subEl.textContent = p.subtitle || '';
-    document.getElementById('bp-meta').textContent = `${p.date} \u00b7 ${p.readTime}`;
+    if (!p.staticContent) document.getElementById('bp-meta').textContent = `${p.date} \u00b7 ${p.readTime}`;
     const heroCanvas = document.getElementById('hero-icosa-canvas');
     if (heroCanvas && window.createIcosaScene) window.createIcosaScene(heroCanvas, 0.4);
     const scriptSrc = SCRIPT_SRC;
@@ -331,12 +331,12 @@
     if (coverEl && coverEl.tagName === 'IMG') {
       const coverUrl = new URL(p.coverImg, publicRoot).href;
       if (!coverEl.src || coverEl.getAttribute('src') === '') coverEl.src = coverUrl;
-      coverEl.alt = p.title;
+      if (!p.staticContent) coverEl.alt = p.title;
     }
     const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const headings = [];
     const bodyEl = document.getElementById('bp-body');
-    bodyEl.innerHTML = p.content.map((block, i) => {
+    if (!p.staticContent) bodyEl.innerHTML = p.content.map((block, i) => {
       if (block.diagram) return buildDiagram(block.diagram, p);
       if (block.h) {
         const id = slugify(block.h);
@@ -350,6 +350,7 @@
         : `<div style="font-size: 17px; color: #4a5069; line-height: 1.85;">${esc(block.p)}</div>`;
     }).join('');
 
+    if (p.staticContent) bodyEl.querySelectorAll('h2[id]').forEach(h => headings.push({id:h.id,text:h.textContent}));
     initInteractive(bodyEl);
 
     const tocBox = document.getElementById('bp-toc');

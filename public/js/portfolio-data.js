@@ -884,6 +884,18 @@ window.VD_DATA = {
   ],
   "posts": [
 {
+  "slug": "ikigai-finding-purpose-in-life",
+  "category": "books",
+  "title": "Ikigai: Finding Purpose in Life Beyond Success and Achievements",
+  "excerpt": "A few lessons from Ikigai, with everyday examples of making time for people, interests, and a life beyond the next milestone.",
+  "tag": "Book Summaries",
+  "subcategory": "Personal Growth & Life Philosophy",
+  "hue": 125,
+  "date": "Dec 2026",
+  "readTime": "6 min read",
+  "coverImg": "/assets/ikigai-thumbnail.webp"
+},
+{
   "slug": "databricks-data-engineer-associate-study-plan",
   "category": "tech",
   "title": "Databricks Data Engineer Associate - 6 Week Study Plan",
