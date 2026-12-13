@@ -3475,3 +3475,6 @@ body[data-page="about"] .section-label .about-story-title{font-size:clamp(34px,3
 /* Book summaries join the two existing journal paths. */
 .journal-paths{grid-template-columns:repeat(3,minmax(0,1fr))}.path-books{background:linear-gradient(135deg,#eaf2ed,#faf5ec)}.path-books .path-art{color:#427d79}.journal-paths .journal-path{padding:clamp(24px,2.5vw,36px)}.journal-paths .journal-path h2{font-size:clamp(26px,2.6vw,32px)}
 @media(max-width:900px){.journal-paths{grid-template-columns:1fr}.journal-paths .path-art{height:90px}}
+
+/* Category headings receive focus for screen-reader navigation, not interaction. */
+#journal-list-title:focus { outline: none; }
