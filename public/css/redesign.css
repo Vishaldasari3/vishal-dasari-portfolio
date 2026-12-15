@@ -3166,9 +3166,10 @@ a.vd-hover.vd-hover:is(:hover,:focus-visible),button.vd-hover.vd-hover:is(:hover
 
 .name-typing .home-name-first,.name-typing .home-name-last{clip-path:none;animation:none}
 .name-typing .home-name-last{background:none;-webkit-text-fill-color:initial}
-.name-character{opacity:0;animation:name-character-in .01s step-end forwards}
+.name-character{opacity:1;animation:name-character-in .01s step-end backwards}
+.name-typed .name-character{animation:none}
 .home-name-last .name-character{color:#4933dc}
-@keyframes name-character-in{to{opacity:1}}
+@keyframes name-character-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.name-character{opacity:1;animation:none}}
 
 /* Gentle online-status ripple beside the current role. */
@@ -3478,3 +3479,73 @@ body[data-page="about"] .section-label .about-story-title{font-size:clamp(34px,3
 
 /* Category headings receive focus for screen-reader navigation, not interaction. */
 #journal-list-title:focus { outline: none; }
+
+/* Keep the full introduction on one line, including its typed spaces. */
+.home-name-first { white-space: pre; }
+.home-headline-bridge .home-identity h1.home-name { font-size: clamp(35px, 7.2vw, 112px); }
+@media (max-width: 640px) { .home-headline-bridge .home-identity h1.home-name { font-size: clamp(28px, 8.7vw, 55px); } }
+
+/* A smaller introductory line, followed by the complete name. */
+.home-name-visual { display: inline-flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+.home-name-intro { display: block; font-size: .4em; line-height: 1.3; margin-bottom: .2em; letter-spacing: -.025em; }
+.home-name-line { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.home-headline-bridge .home-identity h1.home-name { font-size: clamp(35px, 8.5vw, 131px); }
+@media(max-width:640px) { .home-headline-bridge .home-identity h1.home-name { font-size: clamp(28px, 10vw, 64px); } }
+
+/* Keep the portrait beside both parts of the introduction. */
+@media (min-width: 641px) {
+  .home-editorial .home-headline-bridge {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .home-headline-bridge .home-identity {
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 1fr);
+    container-type: inline-size;
+  }
+  .home-headline-bridge .home-identity h1.home-name {
+    font-size: min(15.5cqw, 131px);
+  }
+  .home-headline-bridge .home-bridge-story { grid-area: 2 / 1; }
+  .home-headline-bridge .home-portrait-column {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: stretch;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-headline-bridge .home-code-cloud.home-portrait {
+    flex: 1 0 auto;
+    max-height: none;
+    width: 100%;
+  }
+  .home-headline-bridge .home-code-cloud > img {
+    left: 0;
+    width: 100%;
+    height: 92%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+@media (min-width: 1101px) {
+  .home-editorial .home-headline-bridge {
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  }
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .home-headline-bridge .home-portrait-column {
+    grid-row: 1;
+  }
+  .home-headline-bridge .home-identity {
+    align-self: center;
+  }
+  .home-headline-bridge .home-bridge-story {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .home-headline-bridge .home-description {
+    max-width: 72ch;
+  }
+}

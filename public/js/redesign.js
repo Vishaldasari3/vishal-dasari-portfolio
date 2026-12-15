@@ -216,7 +216,7 @@
     const name = document.querySelector(".home-name-visual");
     if (!name || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     name.classList.add("name-typing");
-    [[".home-name-first", 0.2, 0.11], [".home-name-last", 1.15, 0.12]].forEach(([selector, start, pace]) => {
+    [[".home-name-intro", 0.2, 0.11], [".home-name-first", 0.75, 0.11], [".home-name-last", 1.7, 0.12]].forEach(([selector, start, pace]) => {
       const word = name.querySelector(selector);
       if (!word) return;
       const letters = [...word.textContent];
@@ -236,7 +236,10 @@
       if (event.animationName !== "name-character-in") return;
       const character = event.target;
       const bounds = character.getBoundingClientRect();
-      cursor.style.left = (bounds.right - name.getBoundingClientRect().left + 3) + "px";
+      const parentBounds = name.getBoundingClientRect();
+      cursor.style.left = (bounds.right - parentBounds.left + 3) + "px";
+      cursor.style.top = (bounds.top - parentBounds.top + bounds.height * 0.12) + "px";
+      cursor.style.height = (bounds.height * 0.78) + "px";
     });
     name.addEventListener("animationend", event => {
       if (event.animationName === "name-character-in" && event.target === name.querySelector(".home-name-last .name-character:last-child")) {
